@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金銀輪 Battle Arena｜法興輪證 30週年</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   SG OFFICIAL BRAND
+   Red #E60028 | Navy #002147 | Dark #333
+   Font: Noto Sans TC (900 Black for headlines)
+══════════════════════════════════════ */
+:root{
+  --r:#E60028; --r2:#A8001E; --r-glow:rgba(230,0,40,0.4);
+  --navy:#002147; --navy2:#001530;
+  --gold:#C49A2A; --gold-b:#EDB930; --gold-l:#FFE08A;
+  --sil:#8AABB8;  --sil-b:#C0D8E8;
+  --bg:#06070F; --bg2:#0B0D1A; --bg3:#111422;
+  --bdr:#1A1D2E; --txt:#D8DCE8; --mut:#4E5270;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans TC',Arial,sans-serif;overflow-x:hidden}
+
+/* ── UTILS ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+.gold-t{color:var(--gold-b)} .sil-t{color:var(--sil-b)} .red-t{color:var(--r)}
+.stag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;font-weight:700;
+  color:var(--r);border:1px solid rgba(230,0,40,0.35);
+  padding:4px 16px;border-radius:2px;margin-bottom:18px;
+}
+.stag::before{content:'';width:6px;height:6px;background:var(--r);border-radius:50%}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.show{opacity:1;transform:none}
+
+/* ── TOPBAR ── */
+.bar{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:58px;
+  background:rgba(6,7,15,.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;padding:0 32px;
+}
+.bar-logo{display:flex;align-items:center;gap:12px}
+/* SG 4-square mark */
+.sgm{width:34px;height:26px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
+.sgm-r{background:var(--r);border-radius:1px}
+.sgm-k{background:#111;border:1px solid #2a2a2a;border-radius:1px}
+.bar-wm{line-height:1.25}
+.bar-cn{font-size:13px;font-weight:900;color:#fff;letter-spacing:2px}
+.bar-en{font-size:8px;letter-spacing:2.5px;color:var(--mut);text-transform:uppercase}
+.bar-nav{display:flex;align-items:center;gap:26px}
+.bar-nav a{font-size:11px;letter-spacing:1px;color:var(--mut);text-decoration:none;font-weight:500;transition:color .2s}
+.bar-nav a:hover{color:#fff}
+.bar-cta{
+  padding:8px 22px;background:var(--r);border:none;color:#fff;
+  font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+  border-radius:2px;cursor:pointer;transition:opacity .2s;
+}
+.bar-cta:hover{opacity:.85}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding-top:58px;
+}
+.h-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 65% at 15% 55%,rgba(196,154,42,.15) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 65% at 85% 55%,rgba(138,171,184,.12) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 55% at 50% 48%,rgba(0,33,71,.38) 0%,transparent 55%),
+    linear-gradient(180deg,#06070F 0%,#0A0C1C 50%,#06070F 100%);
+}
+.h-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:radial-gradient(ellipse at center,black 20%,transparent 72%);
+}
+.h-chart{position:absolute;bottom:0;left:0;right:0;height:190px;opacity:.13}
+
+/* 30th badge */
+.badge30{
+  position:absolute;top:72px;right:28px;z-index:5;
+  width:78px;height:78px;border-radius:50%;
+  background:conic-gradient(from 0deg,#6A4A00,#C49A2A,#EDB930,#FFE08A,#EDB930,#C49A2A,#6A4A00);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 30px rgba(196,154,42,.6);
+  animation:bpulse 3s ease-in-out infinite;
+}
+@keyframes bpulse{0%,100%{box-shadow:0 0 30px rgba(196,154,42,.6)}50%{box-shadow:0 0 55px rgba(196,154,42,.9),0 0 90px rgba(196,154,42,.3)}}
+.badge30-in{
+  width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(#1A1200,#080600);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.b30n{font-family:'Bebas Neue',cursive;font-size:32px;color:var(--gold-b);line-height:1}
+.b30l{font-size:8px;letter-spacing:2px;color:var(--gold);font-weight:700}
+
+/* Robot mascot */
+.mascot{
+  position:absolute;bottom:0;right:5%;z-index:3;
+  width:190px;pointer-events:none;
+  animation:mfloat 5s ease-in-out infinite;
+}
+@keyframes mfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+
+/* Combat wheels */
+.arena-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:920px}
+.combat-row{display:flex;align-items:center;justify-content:center;width:100%;margin:14px 0 26px}
+.wcol{flex:1;display:flex;flex-direction:column;align-items:center}
+.wsvg{width:152px;height:152px}
+.w-cw {animation:cw  3.2s linear infinite}
+.w-ccw{animation:ccw 4.1s linear infinite}
+@keyframes cw {to{transform:rotate(360deg)}}
+@keyframes ccw{to{transform:rotate(-360deg)}}
+.wlabel{margin-top:8px;font-size:13px;font-weight:900;letter-spacing:3px}
+.wsub{font-size:9px;letter-spacing:2px;color:var(--mut)}
+
+.amid{width:128px;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.aring{
+  width:128px;height:128px;border-radius:50%;
+  border:2px solid rgba(230,0,40,.5);
+  box-shadow:0 0 34px rgba(230,0,40,.3),inset 0 0 22px rgba(0,33,71,.45);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  animation:rpulse 2.5s ease-in-out infinite;
+}
+@keyframes rpulse{0%,100%{box-shadow:0 0 34px rgba(230,0,40,.3),inset 0 0 22px rgba(0,33,71,.4)}50%{box-shadow:0 0 58px rgba(230,0,40,.55),inset 0 0 34px rgba(0,33,71,.65)}}
+.vstxt{font-family:'Bebas Neue',cursive;font-size:44px;color:var(--r);text-shadow:0 0 28px var(--r),0 0 55px rgba(230,0,40,.4);letter-spacing:2px}
+.sp{position:absolute;border-radius:50%}
+.sp1{width:4px;height:4px;background:#FFE08A;top:22%;left:28%;animation:sps 1.1s ease-in-out infinite}
+.sp2{width:3px;height:3px;background:#fff;top:55%;left:63%;animation:sps .9s ease-in-out infinite .25s}
+.sp3{width:5px;height:5px;background:var(--gold-b);top:68%;left:37%;animation:sps 1.3s ease-in-out infinite .55s}
+.sp4{width:3px;height:3px;background:var(--sil-b);top:32%;left:57%;animation:sps 1.5s ease-in-out infinite .15s}
+@keyframes sps{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+
+/* Hero text — Noto Sans TC 900 for headlines */
+.htitle{
+  font-family:'Noto Sans TC',sans-serif;font-weight:900;
+  font-size:clamp(44px,8vw,84px);
+  letter-spacing:2px;line-height:.92;margin-bottom:14px;
+}
+.ht1{display:block;color:#fff}
+.ht2{
+  display:block;font-size:.42em;letter-spacing:6px;font-weight:700;
+  background:linear-gradient(90deg,var(--gold-b),var(--r) 50%,var(--sil-b));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-top:6px;
+}
+.hsub{font-size:13px;color:var(--mut);letter-spacing:1.5px;line-height:1.9;margin-bottom:34px;font-weight:400}
+.hctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn-r{
+  padding:14px 38px;background:var(--r);color:#fff;border:none;
+  font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+  border-radius:2px;cursor:pointer;box-shadow:0 0 32px var(--r-glow);transition:all .2s;
+}
+.btn-r:hover{box-shadow:0 0 55px rgba(230,0,40,.7);transform:translateY(-2px)}
+.btn-o{
+  padding:14px 30px;background:transparent;
+  border:1px solid rgba(0,33,71,.7);color:var(--sil-b);
+  font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  border-radius:2px;cursor:pointer;transition:all .2s;
+}
+.btn-o:hover{border-color:var(--sil-b);background:rgba(0,33,71,.25)}
+
+.hstats{display:flex;gap:44px;margin-top:42px;padding-top:30px;border-top:1px solid var(--bdr);flex-wrap:wrap;justify-content:center}
+.hsv{font-family:'Bebas Neue',cursive;font-size:28px}
+.hsl{font-size:9px;letter-spacing:2px;color:var(--mut);margin-top:2px;font-weight:500}
+.scrollhint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  font-size:9px;letter-spacing:3px;color:var(--mut);font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+}
+.sarr{animation:sb 1.6s ease-in-out infinite}
+@keyframes sb{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ── SECTIONS ── */
+.sec{padding:88px 0}
+.sec-alt{background:var(--bg2)}
+.sech{text-align:center;margin-bottom:46px}
+.sectitle{
+  font-family:'Noto Sans TC',sans-serif;font-weight:900;
+  font-size:clamp(30px,4.5vw,50px);letter-spacing:2px;color:#fff;
+}
+.secsub{font-size:12px;color:var(--mut);letter-spacing:1px;margin-top:8px;font-weight:400}
+
+/* ── WARRANT STRIP (real products) ── */
+.warrants-strip{
+  background:var(--bg2);border-top:3px solid var(--r);border-bottom:1px solid var(--bdr);
+  padding:28px 0;margin-bottom:0;
+}
+.ws-title{
+  font-family:'Noto Sans TC',sans-serif;font-weight:900;
+  font-size:clamp(22px,4vw,36px);color:var(--r);
+  letter-spacing:1px;margin-bottom:20px;text-align:center;
+}
+.ws-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.wchip{
+  background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;
+  padding:18px 16px;position:relative;overflow:hidden;transition:all .25s;cursor:pointer;
+}
+.wchip::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.wchip.gld::before{background:linear-gradient(90deg,transparent,var(--gold-b),transparent)}
+.wchip.sil::before{background:linear-gradient(90deg,transparent,var(--sil-b),transparent)}
+.wchip:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.wchip.gld:hover{border-color:var(--gold)}
+.wchip.sil:hover{border-color:var(--sil)}
+.wc-code{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:30px;letter-spacing:1px;line-height:1}
+.wchip.gld .wc-code{color:var(--gold-b)}
+.wchip.sil .wc-code{color:var(--sil-b)}
+.wc-type{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:12px;letter-spacing:1px}
+.wc-row{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid rgba(26,29,46,.7)}
+.wc-lbl{color:var(--mut);font-weight:500}.wc-val{color:var(--txt);font-weight:700}
+.call-badge{display:inline-block;font-size:9px;letter-spacing:1px;padding:2px 7px;border-radius:2px;margin-bottom:8px;font-weight:700}
+.call-b{background:rgba(0,185,90,.12);color:#00B95A;border:1px solid rgba(0,185,90,.25)}
+.put-b {background:rgba(230,0,40,.1);color:#FF4060;border:1px solid rgba(230,0,40,.2)}
+.wc-link{
+  display:block;width:100%;margin-top:12px;padding:8px;
+  font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+  border:1px solid var(--bdr);background:transparent;color:var(--mut);
+  border-radius:5px;cursor:pointer;transition:all .2s;text-align:center;
+}
+.wc-link:hover{border-color:var(--r);color:var(--r)}
+
+/* ── CHOOSE SIDE ── */
+.sides{display:grid;grid-template-columns:1fr 80px 1fr;gap:0;align-items:stretch}
+.scard{
+  background:var(--bg3);border:1px solid var(--bdr);border-radius:14px;
+  padding:34px 26px;cursor:pointer;position:relative;overflow:hidden;transition:all .3s;
+}
+.scard::after{content:'';position:absolute;inset:0;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.sg::after{background:radial-gradient(ellipse at 50% 0%,rgba(196,154,42,.18),transparent 60%)}
+.ss::after{background:radial-gradient(ellipse at 50% 0%,rgba(138,171,184,.15),transparent 60%)}
+.scard:hover::after,.scard.on::after{opacity:1}
+.sg:hover,.sg.on{border-color:var(--gold);box-shadow:0 0 38px rgba(196,154,42,.22),0 16px 50px #0008;transform:translateY(-4px)}
+.ss:hover,.ss.on{border-color:var(--sil);box-shadow:0 0 38px rgba(138,171,184,.18),0 16px 50px #0008;transform:translateY(-4px)}
+.ctag{position:absolute;top:12px;right:12px;background:var(--r);color:#fff;font-size:9px;letter-spacing:2px;padding:3px 9px;border-radius:2px;display:none;font-weight:700}
+.scard.on .ctag{display:block}
+.sico{font-size:72px;display:block;margin-bottom:14px}
+.sn{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:28px;letter-spacing:2px;margin-bottom:4px}
+.sg .sn{color:var(--gold-b)}.ss .sn{color:var(--sil-b)}
+.ssub{font-size:9px;letter-spacing:3px;color:var(--mut);margin-bottom:18px;font-weight:700}
+.slist{list-style:none;margin-bottom:20px}
+.slist li{font-size:11px;color:var(--mut);padding:6px 0;border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;font-weight:500}
+.slist li span{color:var(--txt);font-weight:700}
+.sbtn{display:block;width:100%;padding:12px;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:7px;cursor:pointer;transition:all .2s}
+.sg .sbtn{background:linear-gradient(135deg,#7A5A00,var(--gold-b));color:#0a0500}
+.ss .sbtn{background:linear-gradient(135deg,#2A4860,var(--sil-b));color:#020810}
+.sbtn:hover{transform:scale(1.02)}
+.svscol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.svd{width:1px;flex:1;background:linear-gradient(180deg,transparent,var(--bdr) 30%,var(--bdr) 70%,transparent)}
+.svt{font-family:'Bebas Neue',cursive;font-size:34px;color:var(--r);text-shadow:0 0 20px rgba(230,0,40,.5)}
+
+/* ── DIRECTION ── */
+.dchosen{font-size:12px;color:var(--mut);margin-top:8px;font-weight:500}
+.dchosen strong{color:var(--gold-b)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dcard{background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:28px 20px;text-align:center;cursor:pointer;transition:all .3s}
+.dcard:hover,.dcard.on{border-color:var(--r);box-shadow:0 0 28px rgba(230,0,40,.2);transform:translateY(-3px)}
+.dico{font-size:44px;display:block;margin-bottom:12px}
+.dn2{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:20px;letter-spacing:1px;margin-bottom:6px}
+.dd{font-size:11px;color:var(--mut);line-height:1.8;font-weight:400}
+
+/* ── BATTLE CARDS (real data) ── */
+.bcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bcard{
+  background:var(--bg3);border:1px solid var(--bdr);border-radius:14px;
+  padding:22px 18px;position:relative;overflow:hidden;transition:all .3s;cursor:pointer;
+}
+.bcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.bcard.gc::before{background:linear-gradient(90deg,transparent,var(--gold-b),transparent)}
+.bcard.sc::before{background:linear-gradient(90deg,transparent,var(--sil-b),transparent)}
+.bcard:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(0,0,0,.5)}
+.bcard.gc:hover{border-color:var(--gold)}.bcard.sc:hover{border-color:var(--sil)}
+.bc-code{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;line-height:1;margin-bottom:4px}
+.bcard.gc .bc-code{color:var(--gold-b)}.bcard.sc .bc-code{color:var(--sil-b)}
+.bc-type{font-size:11px;font-weight:700;color:var(--mut);margin-bottom:14px;letter-spacing:1px}
+.bc-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.bc-row{display:flex;justify-content:space-between;font-size:11px}
+.bc-l{color:var(--mut);font-weight:500}.bc-v{color:var(--txt);font-weight:700}
+.bc-bar{height:3px;background:var(--bdr);border-radius:2px;overflow:hidden;margin-bottom:13px}
+.bc-fill{height:100%;border-radius:2px}
+.gc .bc-fill{background:linear-gradient(90deg,#7A5A00,var(--gold-b))}
+.sc .bc-fill{background:linear-gradient(90deg,#2A4860,var(--sil-b))}
+.bc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:13px}
+.btag{font-size:9px;letter-spacing:1px;padding:2px 7px;border-radius:2px;border:1px solid var(--bdr);color:var(--mut);font-weight:700}
+.btag.hl{border-color:var(--r);color:var(--r)}
+.bc-cta{display:block;width:100%;padding:9px;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--bdr);background:transparent;color:var(--mut);border-radius:5px;cursor:pointer;transition:all .2s}
+.bc-cta:hover{border-color:var(--r);color:var(--r)}
+.bc-disc{font-size:9px;color:#252535;margin-top:9px;line-height:1.7}
+
+/* ── LIVE BOARD ── */
+.lbmeta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.lbc{background:var(--bg3);border:1px solid var(--bdr);border-radius:6px;padding:8px 18px;font-size:11px;display:flex;align-items:center;gap:10px}
+.lbcl{color:var(--mut);letter-spacing:1px;font-weight:500}
+.lbcv{font-family:'Bebas Neue',cursive;font-size:18px}
+.cdv{color:var(--r)}.glv{color:var(--gold-b)}
+.votebox{background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:20px 26px;margin-bottom:26px;text-align:center}
+.voteq{font-size:13px;color:var(--mut);letter-spacing:1px;margin-bottom:14px;font-weight:700}
+.vbtns{display:flex;gap:12px;justify-content:center}
+.vbtn{padding:10px 30px;border-radius:5px;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;border:1px solid}
+.vg2{border-color:var(--gold);color:var(--gold-b);background:transparent}
+.vs3{border-color:var(--sil);color:var(--sil-b);background:transparent}
+.vg2:hover,.vg2.on{background:rgba(196,154,42,.15)}.vs3:hover,.vs3.on{background:rgba(138,171,184,.15)}
+.vres{margin-top:14px;display:none}
+.vbar{height:6px;background:var(--bdr);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.vfill{height:100%;background:linear-gradient(90deg,var(--gold-b),var(--r));transition:width 1.2s}
+.vpcts{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;font-weight:700}
+.lbtbl{width:100%;border-collapse:collapse}
+.lbtbl th{font-size:9px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--bdr);font-weight:700}
+.lbtbl td{padding:13px 14px;font-size:12px;border-bottom:1px solid rgba(26,29,46,.5)}
+.rnk{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--mut)}
+.rnk.t{color:var(--gold-b)}
+.lb2{display:inline-block;font-size:9px;letter-spacing:1px;padding:3px 7px;border-radius:2px;margin-right:4px;font-weight:700}
+.bg-g{background:rgba(196,154,42,.1);color:var(--gold-b);border:1px solid rgba(196,154,42,.25)}
+.bg-s{background:rgba(138,171,184,.1);color:var(--sil-b);border:1px solid rgba(138,171,184,.25)}
+.bg-c{background:rgba(0,185,90,.1);color:#00B95A;border:1px solid rgba(0,185,90,.2)}
+.bg-p{background:rgba(230,0,40,.1);color:#FF4060;border:1px solid rgba(230,0,40,.2)}
+.pos{color:#00B95A;font-weight:900}.neg{color:#FF4060;font-weight:900}
+
+/* ── GUESTS ── */
+.ggrid{display:grid;grid-template-columns:1fr 80px 1fr;gap:20px;align-items:start}
+.gcard{background:var(--bg3);border:1px solid var(--bdr);border-radius:14px;padding:26px 22px}
+.gcard.gg{border-top:3px solid var(--gold)}.gcard.gsg{border-top:3px solid var(--sil)}
+.gava{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px}
+.gava.ga{background:radial-gradient(#2a1800,#0e0700);border:1px solid rgba(196,154,42,.35)}
+.gava.sa{background:radial-gradient(#081428,#030810);border:1px solid rgba(138,171,184,.35)}
+.gn{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:20px;letter-spacing:1px;margin-bottom:3px}
+.gg .gn{color:var(--gold-b)}.gsg .gn{color:var(--sil-b)}
+.gt{font-size:9px;color:var(--mut);letter-spacing:1px;margin-bottom:14px;font-weight:700;text-transform:uppercase}
+.gq{font-size:12px;line-height:1.9;color:#8888A8;margin-bottom:14px;font-style:italic}
+.gpick{background:var(--bg2);border:1px solid var(--bdr);border-radius:6px;padding:11px 13px}
+.gpl{font-size:9px;letter-spacing:2px;color:var(--mut);margin-bottom:3px;font-weight:700;text-transform:uppercase}
+.gpv{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:16px;letter-spacing:1px}
+.gg .gpv{color:var(--gold-b)}.gsg .gpv{color:var(--sil-b)}
+.gvscol{display:flex;align-items:center;justify-content:center;padding-top:36px}
+.gvsring{width:56px;height:56px;border-radius:50%;background:rgba(230,0,40,.08);border:2px solid rgba(230,0,40,.4);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:18px;color:var(--r);box-shadow:0 0 20px rgba(230,0,40,.28)}
+
+/* ── LEARN ── */
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lcard{background:var(--bg3);border:1px solid var(--bdr);border-radius:14px;padding:26px 22px}
+.lnum{font-family:'Bebas Neue',cursive;font-size:52px;color:rgba(0,33,71,.6);line-height:1;margin-bottom:10px}
+.lq{font-weight:900;font-size:14px;margin-bottom:12px;color:#fff}
+.la{font-size:12px;color:var(--mut);line-height:1.95;font-weight:400}
+.la strong{color:var(--txt);font-weight:700}
+.llink{display:inline-block;margin-top:13px;font-size:11px;color:var(--r);letter-spacing:1px;cursor:pointer;background:none;border:none;padding:0;text-decoration:none;font-weight:700}
+
+/* ── RISK ── */
+.rbox{background:rgba(230,0,40,.03);border:1px solid rgba(230,0,40,.12);border-radius:12px;padding:26px 30px;margin-bottom:22px}
+.rtxt{font-size:11px;color:#606080;line-height:2.1;font-weight:400}
+.rlinks{display:flex;gap:12px;flex-wrap:wrap}
+.rlink{padding:10px 20px;background:transparent;border:1px solid var(--bdr);border-radius:4px;font-size:11px;letter-spacing:1px;color:var(--mut);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;font-weight:700}
+.rlink:hover{border-color:var(--r);color:var(--r)}
+
+/* ── FINAL CTA ── */
+#fcta{
+  padding:108px 28px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(0,33,71,.38) 0%,var(--bg) 65%);
+}
+.fcgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:50px 50px}
+.fctitle{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:clamp(36px,6.5vw,66px);letter-spacing:2px;margin-bottom:12px;position:relative;z-index:1;color:#fff}
+.fcsub{font-size:12px;color:var(--mut);letter-spacing:2px;margin-bottom:36px;position:relative;z-index:1;font-weight:500}
+.fcbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.fcp{padding:16px 46px;background:var(--r);color:#fff;border:none;border-radius:2px;font-size:14px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:0 0 40px var(--r-glow);transition:all .2s}
+.fcp:hover{transform:translateY(-2px);box-shadow:0 0 65px rgba(230,0,40,.7)}
+.fcs{padding:16px 34px;background:transparent;border:1px solid rgba(0,33,71,.7);color:var(--sil-b);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:all .2s}
+.fcs:hover{border-color:var(--sil-b);background:rgba(0,33,71,.22)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--bdr);padding:26px 34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.flogo{display:flex;align-items:center;gap:12px}
+.ftxt{font-size:9px;color:#252535;line-height:1.85;max-width:620px;font-weight:400}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .bar-nav{display:none}
+  .badge30{top:68px;right:12px;width:62px;height:62px}
+  .badge30-in{width:50px;height:50px}.b30n{font-size:24px}
+  .wsvg{width:108px;height:108px}.aring{width:94px;height:94px}
+  .mascot{width:120px;right:2%}
+  .hstats{gap:20px}
+  .ws-grid{grid-template-columns:1fr 1fr}
+  .sides{grid-template-columns:1fr}
+  .svscol{flex-direction:row;padding:14px 0}.svd{width:100%;height:1px}
+  .dgrid{grid-template-columns:1fr}
+  .bcgrid{grid-template-columns:1fr 1fr}
+  .ggrid{grid-template-columns:1fr}
+  .lgrid{grid-template-columns:1fr}
+}
+@media(max-width:480px){.bcgrid{grid-template-columns:1fr}.ws-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="bar">
+  <div class="bar-logo">
+    <div class="sgm">
+      <div class="sgm-r"></div><div class="sgm-k"></div>
+      <div class="sgm-k"></div><div class="sgm-r"></div>
+    </div>
+    <div class="bar-wm">
+      <div class="bar-cn">法興銀行</div>
+      <div class="bar-en">SOCIETE GENERALE</div>
+    </div>
+  </div>
+  <nav class="bar-nav">
+    <a href="#warrants">金銀輪產品</a>
+    <a href="#choose">選擇陣營</a>
+    <a href="#liveboard">排行榜</a>
+    <a href="#guests">嘉賓對戰</a>
+    <a href="#learn">教學</a>
+    <a href="https://hk.warrants.com" target="_blank" rel="noopener">hk.warrants.com ↗</a>
+  </nav>
+  <button class="bar-cta" onclick="go('choose')">立即入場</button>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-bg"></div>
+  <div class="h-grid"></div>
+
+  <!-- 30th badge -->
+  <div class="badge30"><div class="badge30-in"><div class="b30n">30</div><div class="b30l">週年</div></div></div>
+
+  <!-- Robot mascot SVG -->
+  <div class="mascot">
+    <svg viewBox="0 0 200 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="140" rx="52" ry="78" fill="#CC3300" opacity=".82"/>
+      <rect x="66" y="114" width="68" height="80" rx="12" fill="#CC4400"/>
+      <rect x="71" y="119" width="58" height="70" rx="8" fill="#0033AA"/>
+      <text x="100" y="161" text-anchor="middle" fill="#EDB930" font-family="Noto Sans TC,Arial" font-size="34" font-weight="900">W</text>
+      <rect x="70" y="70" width="60" height="50" rx="14" fill="#CC4400"/>
+      <rect x="76" y="78" width="48" height="28" rx="6" fill="#002147"/>
+      <circle cx="86"  cy="92" r="4" fill="#00EAFF" opacity=".9"/>
+      <circle cx="100" cy="92" r="4" fill="#00EAFF" opacity=".9"/>
+      <circle cx="114" cy="92" r="4" fill="#00EAFF" opacity=".9"/>
+      <rect x="97" y="54" width="6" height="18" rx="3" fill="#CC4400"/>
+      <circle cx="100" cy="52" r="5" fill="#E60028"/>
+      <rect x="28" y="118" width="38" height="16" rx="8" fill="#CC4400"/>
+      <rect x="134" y="118" width="38" height="16" rx="8" fill="#CC4400"/>
+      <rect x="16" y="110" width="24" height="12" rx="3" fill="#C0D8E8" opacity=".9"/>
+      <rect x="16" y="110" width="24" height="5"  rx="2" fill="#E8F4FF" opacity=".55"/>
+      <ellipse cx="100" cy="250" rx="78" ry="22" fill="#C49A2A" opacity=".8"/>
+      <ellipse cx="80"  cy="242" rx="18" ry="8"  fill="#EDB930"/>
+      <ellipse cx="118" cy="238" rx="14" ry="6"  fill="#EDB930"/>
+      <ellipse cx="100" cy="233" rx="20" ry="9"  fill="#F5C840"/>
+      <rect x="78"  y="192" width="18" height="38" rx="8" fill="#CC4400"/>
+      <rect x="104" y="192" width="18" height="38" rx="8" fill="#CC4400"/>
+      <rect x="72"  y="224" width="26" height="12" rx="6" fill="#0033AA"/>
+      <rect x="102" y="224" width="26" height="12" rx="6" fill="#0033AA"/>
+    </svg>
+  </div>
+
+  <!-- Chart decoration -->
+  <svg class="h-chart" viewBox="0 0 1200 190" preserveAspectRatio="none">
+    <polyline points="0,168 80,128 170,148 270,70 360,98 450,54 550,78 650,36 750,62 860,26 960,48 1060,16 1160,30 1200,10" fill="none" stroke="#C49A2A" stroke-width="1.5"/>
+    <polyline points="0,185 100,162 210,176 310,120 420,138 520,94 620,112 720,74 820,100 930,60 1030,85 1130,48 1200,26" fill="none" stroke="#8AABB8" stroke-width="1.5"/>
+  </svg>
+
+  <div class="arena-wrap wrap">
+    <div class="combat-row">
+      <!-- Gold wheel -->
+      <div class="wcol">
+        <svg class="wsvg w-cw" viewBox="0 0 160 160">
+          <defs><radialGradient id="gg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#EDB930"/><stop offset="55%" stop-color="#C49A2A"/><stop offset="100%" stop-color="#5A3800"/></radialGradient></defs>
+          <circle cx="80" cy="80" r="74" fill="url(#gg2)" opacity=".11"/>
+          <circle cx="80" cy="80" r="70" fill="none" stroke="#C49A2A" stroke-width="2" opacity=".55"/>
+          <circle cx="80" cy="80" r="58" fill="none" stroke="#EDB930" stroke-width="1" opacity=".3"/>
+          <g stroke="#EDB930" stroke-width="3" opacity=".7"><line x1="80" y1="10" x2="80" y2="150"/><line x1="10" y1="80" x2="150" y2="80"/><line x1="28" y1="28" x2="132" y2="132"/><line x1="132" y1="28" x2="28" y2="132"/></g>
+          <circle cx="80" cy="80" r="21" fill="#C49A2A" opacity=".95"/>
+          <circle cx="80" cy="80" r="13" fill="#EDB930"/>
+          <text x="80" y="85" text-anchor="middle" fill="#0a0500" font-family="Arial" font-size="11" font-weight="700">AU</text>
+          <circle cx="80" cy="12" r="5" fill="#EDB930"/><circle cx="80" cy="148" r="5" fill="#EDB930"/>
+          <circle cx="12" cy="80" r="5" fill="#EDB930"/><circle cx="148" cy="80" r="5" fill="#EDB930"/>
+        </svg>
+        <div class="wlabel gold-t">黃金輪</div>
+        <div class="wsub">XAU / USD</div>
+      </div>
+      <!-- Arena -->
+      <div class="amid">
+        <div class="aring">
+          <div class="vstxt">VS</div>
+          <div class="sp sp1"></div><div class="sp sp2"></div>
+          <div class="sp sp3"></div><div class="sp sp4"></div>
+        </div>
+      </div>
+      <!-- Silver wheel -->
+      <div class="wcol">
+        <svg class="wsvg w-ccw" viewBox="0 0 160 160">
+          <defs><radialGradient id="sg4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#C0D8E8"/><stop offset="55%" stop-color="#8AABB8"/><stop offset="100%" stop-color="#1E3A50"/></radialGradient></defs>
+          <circle cx="80" cy="80" r="74" fill="url(#sg4)" opacity=".1"/>
+          <circle cx="80" cy="80" r="70" fill="none" stroke="#8AABB8" stroke-width="2" opacity=".55"/>
+          <circle cx="80" cy="80" r="58" fill="none" stroke="#C0D8E8" stroke-width="1" opacity=".3"/>
+          <g stroke="#C0D8E8" stroke-width="3" opacity=".7"><line x1="80" y1="10" x2="80" y2="150"/><line x1="10" y1="80" x2="150" y2="80"/><line x1="28" y1="28" x2="132" y2="132"/><line x1="132" y1="28" x2="28" y2="132"/></g>
+          <circle cx="80" cy="80" r="21" fill="#8AABB8" opacity=".95"/>
+          <circle cx="80" cy="80" r="13" fill="#C0D8E8"/>
+          <text x="80" y="85" text-anchor="middle" fill="#030810" font-family="Arial" font-size="11" font-weight="700">AG</text>
+          <circle cx="80" cy="12" r="5" fill="#C0D8E8"/><circle cx="80" cy="148" r="5" fill="#C0D8E8"/>
+          <circle cx="12" cy="80" r="5" fill="#C0D8E8"/><circle cx="148" cy="80" r="5" fill="#C0D8E8"/>
+        </svg>
+        <div class="wlabel sil-t">白銀輪</div>
+        <div class="wsub">XAG / USD</div>
+      </div>
+    </div>
+
+    <h1 class="htitle">
+      <span class="ht1">金定銀？一轉分高下</span>
+      <span class="ht2">GOLD VS SILVER · BATTLE ARENA · SG 30TH ANNIVERSARY</span>
+    </h1>
+    <p class="hsub">法興輪證 30 週年呈獻 · 金銀輪互動對決<br>直接捕捉黃金及白銀價格波動 · 選陣營 · 選方向 · 睇結果</p>
+    <div class="hctas">
+      <button class="btn-r" onclick="go('warrants')">⚔ 查看全新金銀輪</button>
+      <button class="btn-o" onclick="go('learn')">先睇玩法教學</button>
+    </div>
+    <div class="hstats">
+      <div style="text-align:center"><div class="hsv gold-t" id="xauv">2,385.40</div><div class="hsl">XAU/USD 現價</div></div>
+      <div style="text-align:center"><div class="hsv sil-t" id="xagv">29.82</div><div class="hsl">XAG/USD 現價</div></div>
+      <div style="text-align:center"><div class="hsv red-t">30</div><div class="hsl">法興香港週年</div></div>
+      <div style="text-align:center"><div class="hsv" style="color:#3A7BD5" id="pc">12,847</div><div class="hsl">本週參與人次</div></div>
+    </div>
+  </div>
+  <div class="scrollhint"><span>SCROLL</span><span class="sarr">↓</span></div>
+</section>
+
+<!-- ══ WARRANT STRIP (REAL PRODUCTS) ══ -->
+<section id="warrants" class="warrants-strip">
+  <div class="wrap">
+    <div class="ws-title">全新金銀輪登場</div>
+    <div class="ws-grid">
+      <!-- 11099 Gold Call -->
+      <div class="wchip gld reveal" onclick="openLink('https://hk.warrants.com/tc/warrant/search')">
+        <span class="call-badge call-b">購 · CALL</span>
+        <div class="wc-code">11099</div>
+        <div class="wc-type">黃金（購）</div>
+        <div class="wc-row"><span class="wc-lbl">行使價</span><span class="wc-val">6,200</span></div>
+        <div class="wc-row"><span class="wc-lbl">到期日</span><span class="wc-val">2026-09-17</span></div>
+        <div class="wc-row"><span class="wc-lbl">實際槓桿</span><span class="wc-val gold-t">9.8 倍</span></div>
+        <button class="wc-link">查看詳情 →</button>
+      </div>
+      <!-- 11100 Gold Put -->
+      <div class="wchip gld reveal" onclick="openLink('https://hk.warrants.com/tc/warrant/search')">
+        <span class="call-badge put-b">沽 · PUT</span>
+        <div class="wc-code">11100</div>
+        <div class="wc-type">黃金（沽）</div>
+        <div class="wc-row"><span class="wc-lbl">行使價</span><span class="wc-val">4,400</span></div>
+        <div class="wc-row"><span class="wc-lbl">到期日</span><span class="wc-val">2026-09-17</span></div>
+        <div class="wc-row"><span class="wc-lbl">實際槓桿</span><span class="wc-val gold-t">5.9 倍</span></div>
+        <button class="wc-link">查看詳情 →</button>
+      </div>
+      <!-- 11145 Silver Call -->
+      <div class="wchip sil reveal" onclick="openLink('https://hk.warrants.com/tc/warrant/search')">
+        <span class="call-badge call-b">購 · CALL</span>
+        <div class="wc-code">11145</div>
+        <div class="wc-type">白銀（購）</div>
+        <div class="wc-row"><span class="wc-lbl">行使價</span><span class="wc-val">110</span></div>
+        <div class="wc-row"><span class="wc-lbl">到期日</span><span class="wc-val">2026-10-22</span></div>
+        <div class="wc-row"><span class="wc-lbl">實際槓桿</span><span class="wc-val sil-t">3.6 倍</span></div>
+        <button class="wc-link">查看詳情 →</button>
+      </div>
+      <!-- 11126 Silver Put -->
+      <div class="wchip sil reveal" onclick="openLink('https://hk.warrants.com/tc/warrant/search')">
+        <span class="call-badge put-b">沽 · PUT</span>
+        <div class="wc-code">11126</div>
+        <div class="wc-type">白銀（沽）</div>
+        <div class="wc-row"><span class="wc-lbl">行使價</span><span class="wc-val">59</span></div>
+        <div class="wc-row"><span class="wc-lbl">到期日</span><span class="wc-val">2026-09-28</span></div>
+        <div class="wc-row"><span class="wc-lbl">實際槓桿</span><span class="wc-val sil-t">3.1 倍</span></div>
+        <button class="wc-link">查看詳情 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHOOSE SIDE ══ -->
+<section id="choose" class="sec sec-alt">
+  <div class="wrap">
+    <div class="sech reveal">
+      <div class="stag">STEP 01 · 選擇陣營</div>
+      <h2 class="sectitle">你今次<span class="gold-t">撐金</span>定<span class="sil-t">撐銀</span>？</h2>
+    </div>
+    <div class="sides reveal">
+      <div class="scard sg" id="cg" onclick="pickSide('gold')">
+        <span class="ctag">已選擇 ✓</span>
+        <span class="sico">🌕</span>
+        <div class="sn">黃金隊</div>
+        <div class="ssub">Gold Team · XAU Warrant</div>
+        <ul class="slist">
+          <li>追蹤標的 <span>黃金現貨 XAU/USD</span></li>
+          <li>避險需求 <span class="gold-t">★★★★★</span></li>
+          <li>波動特性 <span>中等至高</span></li>
+          <li>Call / Put <span>均有提供</span></li>
+        </ul>
+        <button class="sbtn">⚡ 加入黃金隊</button>
+      </div>
+      <div class="svscol">
+        <div class="svd"></div>
+        <div class="svt">VS</div>
+        <div class="svd"></div>
+      </div>
+      <div class="scard ss" id="cs" onclick="pickSide('silver')">
+        <span class="ctag">已選擇 ✓</span>
+        <span class="sico">🌑</span>
+        <div class="sn">白銀隊</div>
+        <div class="ssub">Silver Team · XAG Warrant</div>
+        <ul class="slist">
+          <li>追蹤標的 <span>白銀現貨 XAG/USD</span></li>
+          <li>工業需求 <span class="sil-t">★★★★★</span></li>
+          <li>波動特性 <span>高至極高</span></li>
+          <li>Call / Put <span>均有提供</span></li>
+        </ul>
+        <button class="sbtn">⚡ 加入白銀隊</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIRECTION ══ -->
+<section id="direction" class="sec">
+  <div class="wrap">
+    <div class="sech reveal">
+      <div class="stag">STEP 02 · 選擇方向</div>
+      <h2 class="sectitle">今次<span class="red-t">睇升</span>定<span class="red-t">睇跌</span>？</h2>
+      <p class="dchosen" id="sdp">請先在上方選擇你的陣營</p>
+    </div>
+    <div class="dgrid reveal">
+      <div class="dcard" onclick="pickDir('call',this)">
+        <span class="dico">📈</span>
+        <div class="dn2 gold-t">看升 CALL</div>
+        <p class="dd">預期貴金屬價格上升<br>認購輪放大升幅回報<br>適合看好後市人士</p>
+      </div>
+      <div class="dcard" onclick="pickDir('put',this)">
+        <span class="dico">📉</span>
+        <div class="dn2 sil-t">看跌 PUT</div>
+        <p class="dd">預期貴金屬價格下跌<br>認沽輪放大跌幅回報<br>適合看淡後市人士</p>
+      </div>
+      <div class="dcard" onclick="pickDir('learn',this)">
+        <span class="dico">🎓</span>
+        <div class="dn2" style="color:var(--mut)">未決定</div>
+        <p class="dd">先了解市場數據<br>教育資料助你做決定<br>了解 Call / Put 分別</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BATTLE CARDS (REAL WARRANTS) ══ -->
+<section id="battlecards" class="sec sec-alt">
+  <div class="wrap">
+    <div class="sech reveal">
+      <div class="stag">STEP 03 · 選擇戰輪</div>
+      <h2 class="sectitle">全新<span class="gold-t">金銀</span>戰輪卡</h2>
+      <p class="secsub">以下為法興真實上市產品資料，投資前請細閱相關上市文件</p>
+    </div>
+    <div class="bcgrid reveal">
+      <!-- 11099 -->
+      <div class="bcard gc">
+        <div class="bc-code">11099</div>
+        <div class="bc-type">黃金（購）· CALL</div>
+        <div class="bc-tags">
+          <span class="btag hl">高槓桿 9.8x</span>
+          <span class="btag">看升黃金</span>
+          <span class="btag">爆發型</span>
+        </div>
+        <div class="bc-rows">
+          <div class="bc-row"><span class="bc-l">相關資產</span><span class="bc-v gold-t">XAU 黃金</span></div>
+          <div class="bc-row"><span class="bc-l">方向</span><span class="bc-v pos">CALL 看升</span></div>
+          <div class="bc-row"><span class="bc-l">行使價</span><span class="bc-v">6,200</span></div>
+          <div class="bc-row"><span class="bc-l">到期日</span><span class="bc-v">2026-09-17</span></div>
+          <div class="bc-row"><span class="bc-l">實際槓桿</span><span class="bc-v gold-t">9.8 倍</span></div>
+        </div>
+        <div class="bc-bar"><div class="bc-fill" style="width:82%"></div></div>
+        <button class="bc-cta" onclick="openLink('https://hk.warrants.com/tc/warrant/search')">查看詳情 →</button>
+        <p class="bc-disc">產品資料只作參考，不構成投資建議。</p>
+      </div>
+      <!-- 11100 -->
+      <div class="bcard gc">
+        <div class="bc-code">11100</div>
+        <div class="bc-type">黃金（沽）· PUT</div>
+        <div class="bc-tags">
+          <span class="btag hl">中槓桿 5.9x</span>
+          <span class="btag">看跌黃金</span>
+          <span class="btag">對沖型</span>
+        </div>
+        <div class="bc-rows">
+          <div class="bc-row"><span class="bc-l">相關資產</span><span class="bc-v gold-t">XAU 黃金</span></div>
+          <div class="bc-row"><span class="bc-l">方向</span><span class="bc-v neg">PUT 看跌</span></div>
+          <div class="bc-row"><span class="bc-l">行使價</span><span class="bc-v">4,400</span></div>
+          <div class="bc-row"><span class="bc-l">到期日</span><span class="bc-v">2026-09-17</span></div>
+          <div class="bc-row"><span class="bc-l">實際槓桿</span><span class="bc-v gold-t">5.9 倍</span></div>
+        </div>
+        <div class="bc-bar"><div class="bc-fill" style="width:59%"></div></div>
+        <button class="bc-cta" onclick="openLink('https://hk.warrants.com/tc/warrant/search')">查看詳情 →</button>
+        <p class="bc-disc">產品資料只作參考，不構成投資建議。</p>
+      </div>
+      <!-- 11145 -->
+      <div class="bcard sc">
+        <div class="bc-code">11145</div>
+        <div class="bc-type">白銀（購）· CALL</div>
+        <div class="bc-tags">
+          <span class="btag hl">槓桿 3.6x</span>
+          <span class="btag">看升白銀</span>
+          <span class="btag">工業需求</span>
+        </div>
+        <div class="bc-rows">
+          <div class="bc-row"><span class="bc-l">相關資產</span><span class="bc-v sil-t">XAG 白銀</span></div>
+          <div class="bc-row"><span class="bc-l">方向</span><span class="bc-v pos">CALL 看升</span></div>
+          <div class="bc-row"><span class="bc-l">行使價</span><span class="bc-v">110</span></div>
+          <div class="bc-row"><span class="bc-l">到期日</span><span class="bc-v">2026-10-22</span></div>
+          <div class="bc-row"><span class="bc-l">實際槓桿</span><span class="bc-v sil-t">3.6 倍</span></div>
+        </div>
+        <div class="bc-bar"><div class="bc-fill" style="width:36%"></div></div>
+        <button class="bc-cta" onclick="openLink('https://hk.warrants.com/tc/warrant/search')">查看詳情 →</button>
+        <p class="bc-disc">產品資料只作參考，不構成投資建議。</p>
+      </div>
+      <!-- 11126 -->
+      <div class="bcard sc">
+        <div class="bc-code">11126</div>
+        <div class="bc-type">白銀（沽）· PUT</div>
+        <div class="bc-tags">
+          <span class="btag hl">槓桿 3.1x</span>
+          <span class="btag">看跌白銀</span>
+          <span class="btag">穩健型</span>
+        </div>
+        <div class="bc-rows">
+          <div class="bc-row"><span class="bc-l">相關資產</span><span class="bc-v sil-t">XAG 白銀</span></div>
+          <div class="bc-row"><span class="bc-l">方向</span><span class="bc-v neg">PUT 看跌</span></div>
+          <div class="bc-row"><span class="bc-l">行使價</span><span class="bc-v">59</span></div>
+          <div class="bc-row"><span class="bc-l">到期日</span><span class="bc-v">2026-09-28</span></div>
+          <div class="bc-row"><span class="bc-l">實際槓桿</span><span class="bc-v sil-t">3.1 倍</span></div>
+        </div>
+        <div class="bc-bar"><div class="bc-fill" style="width:31%"></div></div>
+        <button class="bc-cta" onclick="openLink('https://hk.warrants.com/tc/warrant/search')">查看詳情 →</button>
+        <p class="bc-disc">產品資料只作參考，不構成投資建議。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LIVE BOARD ══ -->
+<section id="liveboard" class="sec">
+  <div class="wrap">
+    <div class="sech reveal">
+      <div class="stag">LIVE · 實時戰況</div>
+      <h2 class="sectitle">本週 <span class="red-t">Battle</span> 排行榜</h2>
+    </div>
+    <div class="lbmeta reveal">
+      <div class="lbc"><span class="lbcl">回合完結倒數</span><span class="lbcv cdv" id="cd">2日 14:32:18</span></div>
+      <div class="lbc"><span class="lbcl">本週領先</span><span class="lbcv glv">🌕 金隊暫時領先</span></div>
+      <div class="lbc"><span class="lbcl">總參與人次</span><span class="lbcv" style="color:var(--txt)" id="pc2">12,847</span></div>
+    </div>
+    <div class="votebox reveal">
+      <div class="voteq">你撐金定銀？即時投票！</div>
+      <div class="vbtns">
+        <button class="vbtn vg2" onclick="doVote('gold')">🌕 撐黃金</button>
+        <button class="vbtn vs3" onclick="doVote('silver')">🌑 撐白銀</button>
+      </div>
+      <div class="vres" id="vr">
+        <div class="vbar"><div class="vfill" id="vf" style="width:62%"></div></div>
+        <div class="vpcts"><span class="gold-t" id="vpg">62% 撐金</span><span class="sil-t" id="vps">38% 撐銀</span></div>
+      </div>
+    </div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="lbtbl">
+        <thead><tr><th>排名</th><th>陣營</th><th>產品代號</th><th>方向</th><th>對戰期</th><th>5日表現</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rnk t">1</span></td><td><span class="lb2 bg-g">金隊</span></td><td style="font-weight:900;font-size:15px">11099 黃金購</td><td><span class="lb2 bg-c">CALL</span></td><td style="color:var(--mut)">5 日</td><td class="pos">+12.4%</td></tr>
+          <tr><td><span class="rnk t">2</span></td><td><span class="lb2 bg-s">銀隊</span></td><td style="font-weight:900;font-size:15px">11145 白銀購</td><td><span class="lb2 bg-c">CALL</span></td><td style="color:var(--mut)">5 日</td><td class="pos">+8.7%</td></tr>
+          <tr><td><span class="rnk">3</span></td><td><span class="lb2 bg-g">金隊</span></td><td style="font-weight:900;font-size:15px">11100 黃金沽</td><td><span class="lb2 bg-p">PUT</span></td><td style="color:var(--mut)">5 日</td><td class="neg">-3.2%</td></tr>
+          <tr><td><span class="rnk">4</span></td><td><span class="lb2 bg-s">銀隊</span></td><td style="font-weight:900;font-size:15px">11126 白銀沽</td><td><span class="lb2 bg-p">PUT</span></td><td style="color:var(--mut)">5 日</td><td class="pos">+5.1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GUESTS ══ -->
+<section id="guests" class="sec sec-alt">
+  <div class="wrap">
+    <div class="sech reveal">
+      <div class="stag">FEATURE · 嘉賓對戰</div>
+      <h2 class="sectitle">今週<span class="red-t">嘉賓 Battle</span></h2>
+      <p class="secsub">以下為示範性嘉賓觀點，不構成投資建議。投資前請自行判斷。</p>
+    </div>
+    <div class="ggrid reveal">
+      <div class="gcard gg">
+        <div class="gava ga">🦁</div>
+        <div class="gn">Herman 先生</div>
+        <div class="gt">資深投資策略師 · 撐黃金隊</div>
+        <p class="gq">「聯儲局減息預期升溫，美元走弱，黃金正進入新一輪強勢周期。地緣政治風險持續，資金流向避險資產，XAU 目標價 2,500。我選 11099 黃金購輪，高槓桿捕捉升浪。」</p>
+        <div class="gpick"><div class="gpl">本週選擇</div><div class="gpv">11099 黃金購 · CALL · 5日</div></div>
+      </div>
+      <div class="gvscol"><div class="gvsring">VS</div></div>
+      <div class="gcard gsg">
+        <div class="gava sa">🦊</div>
+        <div class="gn">Alvin 分析師</div>
+        <div class="gt">商品市場研究員 · 撐白銀隊</div>
+        <p class="gq">「白銀兼具貴金屬及工業金屬屬性，全球綠能轉型推動太陽能板需求急增。XAG 短期波動大，中線潛力更強。我選 11145 白銀購輪。」</p>
+        <div class="gpick"><div class="gpl">本週選擇</div><div class="gpv">11145 白銀購 · CALL · 5日</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LEARN ══ -->
+<section id="learn" class="sec">
+  <div class="wrap">
+    <div class="sech reveal">
+      <div class="stag">EDUCATION · 3分鐘教學</div>
+      <h2 class="sectitle">入場前<span class="red-t">必讀</span></h2>
+    </div>
+    <div class="lgrid reveal">
+      <div class="lcard">
+        <div class="lnum">01</div>
+        <div class="lq">金銀輪是什麼？</div>
+        <p class="la">法興金銀輪是追蹤<strong>黃金（XAU）</strong>或<strong>白銀（XAG）</strong>現貨價格的認股權證（窩輪），在香港聯交所上市買賣，可透過普通股票戶口交易。輪證屬<strong>結構性產品</strong>，提供槓桿效應，最大損失為投入本金。</p>
+        <a class="llink" href="https://hk.warrants.com/tc/education/warrant/article/beginner/id/78" target="_blank" rel="noopener">了解更多 →</a>
+      </div>
+      <div class="lcard">
+        <div class="lnum">02</div>
+        <div class="lq">Call / Put 點分？</div>
+        <p class="la"><strong>CALL（認購）</strong> — 預期金價上升時選用，如 11099、11145。<br><br><strong>PUT（認沽）</strong> — 預期金價下跌時選用，如 11100、11126。槓桿放大升跌幅，請量力而為。</p>
+        <a class="llink" href="https://hk.warrants.com/tc/education/warrant" target="_blank" rel="noopener">查看教學 →</a>
+      </div>
+      <div class="lcard">
+        <div class="lnum">03</div>
+        <div class="lq">風險點管理？</div>
+        <p class="la">主要風險：<strong>金銀價格波動</strong>、<strong>時間值損耗</strong>、<strong>引伸波幅變化</strong>、<strong>發行商信用風險</strong>。投資前請細閱上市文件，設定<strong>止蝕位</strong>，避免過度集中。</p>
+        <a class="llink" href="https://hk.warrants.com/tc/warrant/calculator" target="_blank" rel="noopener">風險計算機 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RISK ══ -->
+<section id="risk" class="sec sec-alt" style="border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)">
+  <div class="wrap">
+    <div class="sech reveal">
+      <div class="stag">RISK DISCLOSURE · 風險提示</div>
+      <h2 class="sectitle" style="font-size:clamp(20px,3vw,32px)">重要風險披露</h2>
+    </div>
+    <div class="rbox reveal">
+      <p class="rtxt">認股證（窩輪）及牛熊證屬結構性產品，並非適合所有投資者。投資者可能損失全部投資本金。上述內容只供參考之用，並不構成投資建議或游說。投資者應獨立評估輪證是否符合個人的投資目標、財務狀況及風險承受能力，並於投資前細閱相關上市文件及產品資料概要。本頁資料由法興（香港）提供，法興（香港）為法興集團的附屬公司。法興（香港）並非持牌財務顧問。<br><br>本頁所示之互動內容（包括 Battle 排行榜、嘉賓觀點、戰輪卡標籤）均為教育及互動性質，不構成投資建議、招攬或要約。過去表現並不預示未來表現。本頁所示輪證代號 11099、11100、11145、11126 為法興（香港）發行之認股證，買賣前請向法興查詢最新資料。</p>
+    </div>
+    <div class="rlinks reveal">
+      <a class="rlink" href="https://hk.warrants.com" target="_blank" rel="noopener">法興輪證官網</a>
+      <a class="rlink" href="https://hk.warrants.com/tc/education" target="_blank" rel="noopener">輪證教育中心</a>
+      <a class="rlink" href="https://hk.warrants.com/tc/warrant/search" target="_blank" rel="noopener">輪證搜尋器</a>
+      <a class="rlink" href="https://hk.warrants.com/tc/warrant/calculator" target="_blank" rel="noopener">計算機工具</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL CTA ══ -->
+<section id="fcta">
+  <div class="fcgrid"></div>
+  <h2 class="fctitle">立即入場<br><span class="gold-t">金銀輪</span> Battle Arena</h2>
+  <p class="fcsub">法興輪證 30 週年呈獻 · 11099 · 11100 · 11145 · 11126 · 港股戶口即可買賣</p>
+  <div class="fcbtns">
+    <button class="fcp" onclick="openLink('https://hk.warrants.com')">查看法興金銀輪產品 →</button>
+    <button class="fcs" onclick="go('choose')">再玩一次 Battle</button>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="flogo">
+    <div class="sgm" style="width:32px;height:24px">
+      <div class="sgm-r"></div><div class="sgm-k"></div>
+      <div class="sgm-k"></div><div class="sgm-r"></div>
+    </div>
+    <div style="line-height:1.3">
+      <div style="font-size:12px;font-weight:900;color:var(--mut);letter-spacing:2px">法興銀行</div>
+      <div style="font-size:8px;letter-spacing:2px;color:#252535">SOCIETE GENERALE</div>
+    </div>
+  </div>
+  <p class="ftxt">© Société Générale（香港）有限公司。認股證及牛熊證屬結構性產品，並非適合所有投資者。投資者可能蒙受全部損失。本網頁僅供參考，不構成投資建議。投資前請細閱上市文件。法興30週年金銀輪系列廣告示例。hk.warrants.com</p>
+</footer>
+
+<script>
+function openLink(u){window.open(u,'_blank','noopener,noreferrer')}
+function go(id){document.getElementById(id)&&document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+// Side pick
+let userSide=null;
+function pickSide(s){
+  userSide=s;
+  document.getElementById('cg').classList.toggle('on',s==='gold');
+  document.getElementById('cs').classList.toggle('on',s==='silver');
+  const d=document.getElementById('sdp');
+  d.innerHTML=s==='gold'?'你已選擇 <strong>🌕 黃金隊</strong>，請選擇方向':'你已選擇 <strong>🌑 白銀隊</strong>，請選擇方向';
+  setTimeout(()=>go('direction'),320);
+}
+
+// Direction pick
+function pickDir(d,el){
+  document.querySelectorAll('.dcard').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  setTimeout(()=>go(d==='learn'?'learn':'battlecards'),320);
+}
+
+// Vote
+function doVote(side){
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('on'));
+  event.currentTarget.classList.add('on');
+  const pct=side==='gold'?63:37;
+  document.getElementById('vr').style.display='block';
+  document.getElementById('vf').style.width=pct+'%';
+  document.getElementById('vpg').textContent=pct+'% 撐金';
+  document.getElementById('vps').textContent=(100-pct)+'% 撐銀';
+}
+
+// Live prices
+let xau=2385.40,xag=29.82;
+setInterval(()=>{
+  xau+=(Math.random()-.48)*1.4; xag+=(Math.random()-.48)*.18;
+  const a=document.getElementById('xauv'),b=document.getElementById('xagv');
+  if(a)a.textContent=xau.toFixed(2); if(b)b.textContent=xag.toFixed(2);
+},2800);
+
+// Countdown
+function tick(){
+  const t=new Date();t.setDate(t.getDate()+2);t.setHours(23,59,0,0);
+  const diff=t-new Date(); if(diff<=0)return;
+  const dy=Math.floor(diff/86400000);
+  const h=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  const m=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  const s=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+  const el=document.getElementById('cd'); if(el)el.textContent=`${dy}日 ${h}:${m}:${s}`;
+}
+setInterval(tick,1000);tick();
+
+// Participant count
+let pc=12847;
+setInterval(()=>{
+  pc+=Math.floor(Math.random()*3);
+  ['pc','pc2'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pc.toLocaleString();});
+},4500);
+
+// Scroll reveal
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
